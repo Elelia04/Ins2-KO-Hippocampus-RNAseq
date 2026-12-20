@@ -21,7 +21,7 @@ The analysis (`Progetto_bioI.R`) follows these steps:
 3. **DESeq2 setup** — `DESeqDataSetFromMatrix`, low-count gene filtering (`rowSums(counts) > 1`), `design = ~ Genotype`
 4. **Outlier detection (iterative)**:
    - PCA on all 23 samples reveals one extreme outlier (Sample 8)
-   - PCA after removing Sample 8 reveals two further outliers (Samples 6, 12, 17), consistent with tissue-contamination signal (Pmch, a hypothalamic marker gene, among top PCA loadings)
+   - PCA after removing Sample 8 reveals three further outliers (Samples 6, 12, 17), consistent with tissue-contamination signal (Pmch, a hypothalamic marker gene, among top PCA loadings)
    - Final cleaned dataset: 19 samples, 4 outliers removed — matching the outlier set reported in the original paper's methods
 5. **Differential expression** — DESeq2 Wald test (`Genotype: KO vs WT`) on both the full (23 samples) and cleaned (19 samples) datasets, compared side-by-side
 6. **Ccnd1 validation** — direct check of *Ccnd1* (the top downregulated gene reported in the original paper) to validate the pipeline against published results
